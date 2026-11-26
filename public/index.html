@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockHub — Controle de Estoque e Reposição para Pequenas Lojas</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       LANDING PAGE PÚBLICA (visível quando não autenticado)
+       ====================================================================== -->
+  <div id="login-view">
+    <header class="header" id="topo">
+      <div class="container header-inner">
+        <a href="#topo" class="brand" aria-label="StockHub — Página inicial">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9z"/>
+              <path d="M12 12l9-4.5"/>
+              <path d="M12 12v9"/>
+              <path d="M12 12L3 7.5"/>
+              <rect x="10" y="9.5" width="4" height="4" fill="#d9480f" stroke="none"/>
+            </svg>
+          </span>
+          <span>Stock<span class="brand-accent">Hub</span></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a href="#catalogo" class="nav-link">Catálogo</a>
+          <a href="#como-funciona" class="nav-link">Como funciona</a>
+          <a href="#arquitetura" class="nav-link">Perfis &amp; Acesso</a>
+          <a href="#duvidas" class="nav-link">Dúvidas</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#arquitetura" class="btn btn-secondary btn-sm">Perfis de Acesso</a>
+          <button type="button" class="btn btn-primary btn-sm" data-open-auth="login">Entrar</button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg id="menuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Mobile -->
+      <div class="mobile-drawer" id="mobileDrawer">
+        <div class="container">
+          <nav class="mobile-nav-list" aria-label="Navegação mobile">
+            <a href="#catalogo" class="mobile-nav-link">Catálogo</a>
+            <a href="#como-funciona" class="mobile-nav-link">Como funciona</a>
+            <a href="#arquitetura" class="mobile-nav-link">Perfis &amp; Acesso</a>
+            <a href="#duvidas" class="mobile-nav-link">Dúvidas</a>
+          </nav>
+          <div class="mobile-actions">
+            <a href="#arquitetura" class="btn btn-secondary">Perfis de Acesso</a>
+            <button type="button" class="btn btn-primary" data-open-auth="login">Entrar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO SECTION (2 COLUNAS + MONITOR INTERATIVO) -->
+      <section class="section hero">
+        <div class="container hero-grid">
+          <div class="fade-in">
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Controle de estoque em tempo real</span>
+            </div>
+
+            <h1 class="hero-title">Controle de estoque real e reposição segura para sua loja.</h1>
+
+            <p class="hero-description">
+              Organize produtos por SKU único, registre saídas, entradas e ajustes auditados sem risco de saldo negativo,
+              acompanhe alertas de estoque mínimo e confirme pedidos com fornecedores em um único painel web.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-open-auth="login">
+                <span>Entrar no painel</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <a href="#catalogo" class="btn btn-secondary">Explorar catálogo</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Principais recursos do StockHub">
+              <div class="metric-item">
+                <span class="metric-value">3 Perfis</span>
+                <span class="metric-label">Operador, Gerente e Administrador</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">Zero negativo</span>
+                <span class="metric-label">Validação transacional de saldo</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">Reposição</span>
+                <span class="metric-label">Alertas e entrada sem duplicidade</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monitor de Estoque Interativo -->
+          <aside class="monitor-panel fade-in" aria-label="Monitor de Saldo — Loja Principal">
+            <div class="monitor-header">
+              <div class="monitor-title-group">
+                <span class="monitor-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="6" rx="1"/>
+                    <rect x="3" y="14" width="18" height="6" rx="1"/>
+                    <circle cx="7" cy="7" r="1" fill="#d9480f" stroke="none"/>
+                    <circle cx="7" cy="17" r="1" fill="#d9480f" stroke="none"/>
+                  </svg>
+                </span>
+                <div>
+                  <div class="monitor-title">Monitor de Saldo — Loja Principal</div>
+                  <div class="monitor-subtitle">Acompanhamento de mínimo e disponibilidade</div>
+                </div>
+              </div>
+
+              <div class="monitor-tabs" role="tablist" aria-label="Filtrar itens do monitor">
+                <button type="button" class="monitor-tab is-active" role="tab" aria-selected="true" data-monitor-tab="todos">Todos</button>
+                <button type="button" class="monitor-tab" role="tab" aria-selected="false" data-monitor-tab="alerta">Em alerta</button>
+                <button type="button" class="monitor-tab" role="tab" aria-selected="false" data-monitor-tab="normal">Normal</button>
+              </div>
+            </div>
+
+            <div class="monitor-list" id="monitorList" role="tabpanel"></div>
+
+            <div class="monitor-footer">
+              <span class="live-indicator">
+                <span class="status-dot" style="width:6px;height:6px;box-shadow:none;" aria-hidden="true"></span>
+                Saldo protegido por transação
+              </span>
+              <span>Sincronização imediata</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. FAIXA DE CREDIBILIDADE -->
+      <section class="credibility-strip" aria-label="Garantias operacionais do StockHub">
+        <div class="container">
+          <div class="credibility-grid">
+            <div class="credibility-item">
+              <span class="credibility-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="credibility-title">SKU único e arquivamento</h2>
+                <p class="credibility-desc">Códigos padronizados sem duplicidade; itens inativos preservam todo o histórico de vendas.</p>
+              </div>
+            </div>
+
+            <div class="credibility-item">
+              <span class="credibility-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="credibility-title">Bloqueio de saldo negativo</h2>
+                <p class="credibility-desc">Toda saída ou ajuste roda com trava transacional, impedindo baixas maiores que o saldo atual.</p>
+              </div>
+            </div>
+
+            <div class="credibility-item">
+              <span class="credibility-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="credibility-title">Alertas e notificações</h2>
+                <p class="credibility-desc">Produtos que atingem o estoque mínimo entram em alerta imediato e notificam a gerência.</p>
+              </div>
+            </div>
+
+            <div class="credibility-item">
+              <span class="credibility-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13" rx="1"/>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="credibility-title">Reposição sem duplicidade</h2>
+                <p class="credibility-desc">Recebimento manual ou via webhook autenticado com validação de evento único por pedido.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VITRINE INTERATIVA DO CATÁLOGO -->
+      <section class="section" id="catalogo">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <span class="section-eyebrow">Catálogo em Estoque</span>
+              <h2 class="section-title">Produtos e níveis de reposição monitorados</h2>
+              <p class="section-subtitle">
+                Consulte os produtos cadastrados na loja, filtre por categoria ou situação de saldo e verifique a disponibilidade de saída antes de lançar no painel.
+              </p>
+            </div>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="catalogSearch"
+                class="search-input"
+                placeholder="Buscar por nome ou SKU (ex: CAF-500G)..."
+                aria-label="Buscar produtos por nome ou SKU"
+              />
+            </div>
+
+            <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filtrar por categoria">
+              <button type="button" class="filter-btn is-active" data-category="Todos">Todos</button>
+              <button type="button" class="filter-btn" data-category="Mercearia">Mercearia</button>
+              <button type="button" class="filter-btn" data-category="Bebidas">Bebidas</button>
+              <button type="button" class="filter-btn" data-category="Limpeza e Higiene">Limpeza e Higiene</button>
+              <button type="button" class="filter-btn" data-category="Em Alerta">Em Alerta</button>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. COMO FUNCIONA -->
+      <section class="section process-section" id="como-funciona">
+        <div class="container">
+          <span class="section-eyebrow">Fluxo Operacional</span>
+          <h2 class="section-title">Do atendimento no balcão à reposição auditada</h2>
+          <p class="section-subtitle">
+            Um fluxo organizado para manter saldos confiáveis entre vendas diárias, ajustes de inventário e compras com fornecedores.
+          </p>
+
+          <div class="process-grid">
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">01</span>
+                <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <h3 class="step-title">Acesso por perfil</h3>
+              <p class="step-desc">
+                Autenticação segura para Operador, Gerente e Administrador, liberando apenas os recursos de cada função.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">02</span>
+                <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h3 class="step-title">Catálogo organizado</h3>
+              <p class="step-desc">
+                Cadastro de categorias, fornecedores e produtos com SKU único, preços de custo/venda e estoque mínimo.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">03</span>
+                <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m17 3 4 4-4 4"/><path d="M21 7H9"/><path d="m7 21-4-4 4-4"/><path d="M3 17h12"/>
+                </svg>
+              </div>
+              <h3 class="step-title">Movimentação segura</h3>
+              <p class="step-desc">
+                Saídas validam saldo disponível, ajustes exigem justificativa obrigatória e disparam alertas de reposição.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">04</span>
+                <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <h3 class="step-title">Reposição e auditoria</h3>
+              <p class="step-desc">
+                Pedidos avançam até o recebimento com entrada automática no estoque e registro completo na auditoria.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BLOCO ESCURO: PERFIS DE ACESSO & LOGIN (--bg-dark) -->
+      <section class="section" id="arquitetura">
+        <div class="container">
+          <div class="b2b-box">
+            <div>
+              <span class="b2b-badge">STOCKHUB · CONTROLE POR PERFIL</span>
+              <h2 class="b2b-title">Três perfis operacionais conectados no mesmo sistema.</h2>
+              <p class="b2b-desc">
+                Cada colaborador acessa exatamente as ferramentas do seu dia a dia, mantendo segurança nas alterações e histórico completo da operação.
+              </p>
+
+              <ul class="b2b-list">
+                <li>
+                  <svg class="b2b-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span><strong>Operador:</strong> consulta catálogo, alertas e registra saídas do próprio turno</span>
+                </li>
+                <li>
+                  <svg class="b2b-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span><strong>Gerente:</strong> administra catálogo, ajustes justificados, pedidos e indicadores</span>
+                </li>
+                <li>
+                  <svg class="b2b-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span><strong>Administrador:</strong> gerencia usuários, papéis, notificações e eventos de auditoria</span>
+                </li>
+              </ul>
+
+              <div class="b2b-tiers" aria-label="Perfis de acesso rápido">
+                <button type="button" class="tier-chip tier-btn" data-quick-role="admin@stockhub.local">
+                  <span class="tier-vol">Acesso total</span>
+                  <span class="tier-off">Selecionar Admin →</span>
+                </button>
+                <button type="button" class="tier-chip tier-btn" data-quick-role="gerente@stockhub.local">
+                  <span class="tier-vol">Catálogo &amp; Pedidos</span>
+                  <span class="tier-off">Selecionar Gerente →</span>
+                </button>
+                <button type="button" class="tier-chip tier-btn" data-quick-role="operador@stockhub.local">
+                  <span class="tier-vol">Balcão &amp; Saídas</span>
+                  <span class="tier-off">Selecionar Operador →</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card de Acesso Integrado -->
+            <div class="b2b-form-card" id="acesso">
+              <h3 class="b2b-form-title">Acessar painel operacional</h3>
+              <p class="b2b-form-sub">Entre com seu e-mail e senha corporativa para abrir o painel da loja.</p>
+
+              <form id="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-email" class="form-label">E-mail de acesso</label>
+                  <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    class="dark-input"
+                    placeholder="usuario@stockhub.local"
+                    autocomplete="username"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="login-senha" class="form-label">Senha</label>
+                  <input
+                    type="password"
+                    id="login-senha"
+                    name="senha"
+                    class="dark-input"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  Entrar no sistema
+                </button>
+
+                <div class="demo-actions" style="margin-top:14px;">
+                  <button type="button" class="btn btn-secondary btn-sm dark-demo-btn" data-demo-email="admin@stockhub.local">Admin</button>
+                  <button type="button" class="btn btn-secondary btn-sm dark-demo-btn" data-demo-email="gerente@stockhub.local">Gerente</button>
+                  <button type="button" class="btn btn-secondary btn-sm dark-demo-btn" data-demo-email="operador@stockhub.local">Operador</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PERGUNTAS FREQUENTES -->
+      <section class="section" id="duvidas">
+        <div class="container faq-layout">
+          <div>
+            <span class="section-eyebrow">Suporte Operacional</span>
+            <h2 class="section-title">Perguntas frequentes</h2>
+            <p class="section-subtitle">
+              Regras de negócio sobre controle de saldo, arquivamento de produtos, recebimento de pedidos e auditoria.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-1">
+                <span>Como o StockHub impede que o estoque fique negativo?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-1">
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Toda movimentação executa dentro de uma transação atômica com bloqueio de registro no banco de dados. Se a quantidade solicitada resultar em saldo menor que zero, a operação é recusada e o saldo anterior permanece intacto.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+                <span>Por que produtos com movimentações não são excluídos definitivamente?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-2">
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Para preservar a rastreabilidade de vendas, entradas e pedidos já realizados, produtos fora de linha são arquivados (inativados) e continuam disponíveis para consulta pelos filtros de arquivados.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+                <span>Como funciona a proteção contra recebimento duplicado de pedidos?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-3">
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Um pedido de reposição só pode ser recebido uma única vez. Na confirmação via webhook de fornecedor, o sistema exige segredo válido e chave única de evento para ignorar reenvios repetidos sem somar o estoque duas vezes.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+                <span>Quem pode registrar ajustes manuais ou gerenciar usuários?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-panel" id="faq-4">
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Operadores registram apenas saídas no balcão; Gerentes e Administradores registram entradas e ajustes (sempre com motivo obrigatório); e somente Administradores criam contas, alteram papéis e consultam a trilha completa de auditoria.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER COMPLETO (4 COLUNAS) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#topo" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9z"/>
+                  <path d="M12 12l9-4.5"/><path d="M12 12v9"/><path d="M12 12L3 7.5"/>
+                  <rect x="10" y="9.5" width="4" height="4" fill="#d9480f" stroke="none"/>
+                </svg>
+              </span>
+              <span>Stock<span class="brand-accent">Hub</span></span>
+            </a>
+            <p class="footer-brand-desc">
+              Sistema de gestão de estoque, movimentações transacionais e reposição junto a fornecedores para pequenas lojas.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Navegação</h3>
+            <ul class="footer-links">
+              <li><a href="#catalogo">Catálogo em estoque</a></li>
+              <li><a href="#como-funciona">Como funciona</a></li>
+              <li><a href="#arquitetura">Perfis &amp; Acesso</a></li>
+              <li><a href="#duvidas">Dúvidas frequentes</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Categorias</h3>
+            <ul class="footer-links">
+              <li><button type="button" data-footer-category="Mercearia">Mercearia</button></li>
+              <li><button type="button" data-footer-category="Bebidas">Bebidas</button></li>
+              <li><button type="button" data-footer-category="Limpeza e Higiene">Limpeza e Higiene</button></li>
+              <li><button type="button" data-footer-category="Em Alerta">Itens em Alerta</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Operação &amp; Suporte</h3>
+            <p class="footer-meta-text">
+              <strong>Atendimento:</strong> contato@stockhub.com.br<br />
+              <strong>Horário:</strong> Seg a Sex, 08h às 18h<br />
+              <strong>Plataforma:</strong> Painel Web em Nuvem
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span><strong>StockHub</strong> — Controle de Estoque e Reposição © 2026</span>
+          <div class="footer-legal">
+            <a href="#termos" data-info-toast="Termos de Uso do sistema StockHub — controle de estoque e reposição.">Termos de Uso</a>
+            <a href="#privacidade" data-info-toast="Política de Privacidade: credenciais protegidas com criptografia e acesso por perfil.">Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL DE INSPEÇÃO DO PRODUTO -->
+    <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="product-sku" id="modalProductSku">SKU</span>
+            <h3 class="section-title" id="modalProductTitle" style="margin-top:4px;margin-bottom:0;font-size:1.35rem;">Nome do Produto</h3>
+          </div>
+          <button type="button" class="modal-close" id="closeProductModal" aria-label="Fechar janela de detalhes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="product-desc" id="modalProductDesc" style="margin-bottom:0;"></p>
+        <div class="specs-grid" id="modalSpecsGrid"></div>
+
+        <div class="reserve-bar">
+          <div>
+            <span class="price-caption" id="modalPriceCaption">Saída estimada</span>
+            <div class="price-value" id="modalSubtotal">R$ 0,00</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="qty-control" aria-label="Selecionar quantidade de saída">
+              <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Diminuir quantidade">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="simulateReserveBtn">Verificar saldo</button>
+            <button type="button" class="btn btn-primary btn-sm" id="modalGoLoginBtn">Entrar para operar</button>
+          </div>
+        </div>
+
+        <div class="reserve-feedback" id="reserveFeedback" role="status" aria-live="polite">
+          <div class="reserve-feedback-title" id="reserveFeedbackTitle">Resultado da validação</div>
+          <div class="reserve-feedback-text" id="reserveFeedbackText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE LOGIN -->
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-dialog" style="max-width:440px;">
+        <div class="modal-header">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:4px;">Acesso ao Sistema</span>
+            <h3 class="section-title" id="authModalTitle" style="margin-bottom:0;font-size:1.3rem;">Entrar no StockHub</h3>
+          </div>
+          <button type="button" class="modal-close" id="closeAuthModal" aria-label="Fechar janela de acesso">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <form id="modal-login-form" novalidate>
+          <div class="form-group">
+            <label for="modal-login-email" class="form-label form-label-light">E-mail</label>
+            <input type="email" id="modal-login-email" class="light-input" placeholder="usuario@stockhub.local" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="modal-login-senha" class="form-label form-label-light">Senha</label>
+            <input type="password" id="modal-login-senha" class="light-input" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Entrar no painel</button>
+
+          <div class="demo-box">
+            <p class="demo-title">Selecionar e-mail de perfil:</p>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-demo="admin@stockhub.local">Admin</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-demo="gerente@stockhub.local">Gerente</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-modal-demo="operador@stockhub.local">Operador</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SHELL AUTENTICADO (PAINEL INTERNO DO SISTEMA)
+       ====================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9z"/>
+              <path d="M12 12l9-4.5"/><path d="M12 12v9"/><path d="M12 12L3 7.5"/>
+              <rect x="10" y="9.5" width="4" height="4" fill="#d9480f" stroke="none"/>
+            </svg>
+          </span>
+          <span style="font-weight:800;letter-spacing:-0.02em;">Stock<span class="brand-accent">Hub</span></span>
+          <span class="topbar-subtitle">Painel Operacional</span>
+        </div>
+        <nav id="main-nav" class="main-nav" aria-label="Navegação principal"></nav>
+        <div class="topbar-user">
+          <span id="user-info" class="user-pill"></span>
+          <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="page-content" class="container app-main" tabindex="-1"></main>
+
+    <footer class="footer app-footer">
+      <div class="container footer-bottom" style="border-top:none;padding-block:18px;">
+        <span><strong>StockHub</strong> · Gestão de Estoque e Reposição</span>
+        <span>Operação integrada em tempo real</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
