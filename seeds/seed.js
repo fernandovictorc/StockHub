@@ -9,8 +9,8 @@ const __filename = fileURLToPath(import.meta.url);
 /**
  * Popula dados sintéticos iniciais para demonstração acadêmica de forma idempotente.
  */
-export async function runSeed() {
-  const existingUsers = await query('SELECT COUNT(*)::int AS total FROM usuarios');
+export async function runSeed({ queryFn = query, transactionFn = withTransaction } = {}) {
+  const existingUsers = await queryFn('SELECT COUNT(*)::int AS total FROM usuarios');
   if (existingUsers.rows[0].total > 0) {
     logger.info('seed_skipped_already_populated', { module: 'seed' });
     return { seeded: false };
@@ -19,7 +19,7 @@ export async function runSeed() {
   const demoPassword = process.env.SEED_DEMO_PASSWORD || 'Demo@123';
   const demoPasswordHash = await bcrypt.hash(demoPassword, 10);
 
-  await withTransaction(async (client) => {
+  await transactionFn(async (client) => {
     const usersRes = await client.query(
       `INSERT INTO usuarios (nome, email, senha_hash, papel, ativo)
        VALUES
@@ -70,10 +70,10 @@ export async function runSeed() {
     await client.query(
       `INSERT INTO movimentacoes_estoque (produto_id, usuario_id, tipo, quantidade, saldo_anterior, saldo_atual, motivo)
        VALUES
-         ($1, $4, 'entrada', 10, 0, 10, 'Carga inicial de demonstração'),
-         ($1, $5, 'saida', 4, 10, 6, 'Venda balcão inicial'),
-         ($3, $4, 'entrada', 35, 0, 35, 'Carga inicial de demonstração')`,
-      [pCafe.id, pAcucar.id, pArroz.id, gerenteId, operadorId]
+         ($1, $3, 'entrada', 10, 0, 10, 'Carga inicial de demonstração'),
+         ($1, $4, 'saida', 4, 10, 6, 'Venda balcão inicial'),
+         ($2, $3, 'entrada', 35, 0, 35, 'Carga inicial de demonstração')`,
+      [pCafe.id, pArroz.id, gerenteId, operadorId]
     );
 
     const pedidoRes = await client.query(
